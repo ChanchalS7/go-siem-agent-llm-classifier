@@ -1,0 +1,46 @@
+name: I tried it
+description: You ran Casewright. Tell us how it went, good or bad.
+title: "[Tried it] "
+labels: [feedback]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for trying Casewright. Short answers are fine. Please don't paste real logs, credentials or customer data."
+  - type: dropdown
+    id: how
+    attributes:
+      label: How did you run it?
+      options:
+        - Live demo
+        - make demo (local Docker)
+        - Connected to my own SIEM or logs
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: What did you feed it?
+      description: "For example: the demo scenario, syslog from Wazuh or another SIEM, or logs sent to /api/ingest."
+  - type: textarea
+    id: broke
+    attributes:
+      label: What broke, confused you or was missing?
+    validations:
+      required: true
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked well?
+  - type: dropdown
+    id: again
+    attributes:
+      label: Would you use it again on real work?
+      options:
+        - "Yes"
+        - "Maybe, if something changes (tell us above)"
+        - "No"
+  - type: input
+    id: role
+    attributes:
+      label: Your role (optional)
+      placeholder: "e.g. SOC analyst, DFIR consultant, detection engineer"
