@@ -8,6 +8,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Security
+- Go toolchain 1.26.11 (fixes GO-2026-6859, an HTTP/1 server crash in `net/http`).
+- `gorilla/websocket` moved to the commit that fixes GO-2026-6278 (weak PRNG
+  for the WebSocket mask key).
+- Sigma rules and response playbooks are now loaded through `os.Root`, so a
+  symlink in a rules or playbooks directory can no longer read files outside it.
+
 ### Added
 - Public live demo on Render's free plan (`render.yaml`,
   `casewright/deploy/live-demo/`): one container built from the release

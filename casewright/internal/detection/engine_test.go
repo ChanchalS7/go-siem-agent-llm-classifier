@@ -212,3 +212,23 @@ func TestLoadDir(t *testing.T) {
 		t.Fatalf("want one error for broken.yml, got %v", errs)
 	}
 }
+
+func TestLoadDirRefusesSymlinkOutsideDir(t *testing.T) {
+	outside := t.TempDir()
+	rule := "title: Outside\nid: o-1\nlevel: high\ndetection: {s: {message|contains: x}, condition: s}"
+	if err := os.WriteFile(filepath.Join(outside, "outside.yml"), []byte(rule), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	if err := os.Symlink(filepath.Join(outside, "outside.yml"), filepath.Join(dir, "link.yml")); err != nil {
+		t.Skipf("symlinks not supported: %v", err)
+	}
+
+	rules, errs := LoadDir(dir)
+	if len(rules) != 0 {
+		t.Fatalf("a symlink pointing outside the rules directory must not load, got %+v", rules)
+	}
+	if len(errs) != 1 {
+		t.Fatalf("want one error for the escaping symlink, got %v", errs)
+	}
+}

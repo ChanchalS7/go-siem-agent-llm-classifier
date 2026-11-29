@@ -245,6 +245,28 @@ Bug reports, detection rules, parsers and integrations are welcome. Read
 [CONTRIBUTING.md](CONTRIBUTING.md) to get set up, and report vulnerabilities
 privately as described in [SECURITY.md](SECURITY.md).
 
+## How I built this
+
+I built Casewright with AI coding agents (the `CLAUDE.md` and `.claude/` files in
+this repo are their instructions), and I treated their output like any
+contributor's code. Nothing merges unless it passes the same gates:
+
+- **Tests:** unit and integration tests across the Go backend and the web app,
+  run on every pull request.
+- **Evals:** a fixed set of labelled alerts checks the classifier on every
+  change (`.github/workflows/eval.yml`), so a prompt or model change that makes
+  triage worse fails CI.
+- **Security:** dependency and code scanning in CI (`security.yml`), and
+  untrusted log fields are sanitised before they reach logs or the LLM.
+- **Human approval:** the design choice that matters most. The AI proposes,
+  and an analyst approves every response action.
+
+**About the commit history:** the project started in June 2026 as `siemagent`.
+On 3 October 2026 I split the work into feature branches and merged them
+through pull requests while preparing the repo for open-source release. That
+is why the history shows a burst that day: 14 of those commits are pull-request
+merges and 5 are Dependabot updates.
+
 ## Author
 
 Built and maintained by **Chanchal** ([@chanchalvdev](https://github.com/chanchalvdev)).

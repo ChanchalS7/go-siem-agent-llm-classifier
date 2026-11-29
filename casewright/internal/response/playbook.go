@@ -185,7 +185,15 @@ func LoadBuiltin() ([]*Playbook, []error) {
 func LoadDir(dir string) ([]*Playbook, []error) {
 	var out []*Playbook
 	var errs []error
-	err := filepath.WalkDir(dir, func(path string, d fs.DirEntry, err error) error {
+	// os.Root keeps every read inside dir, so a symlink placed in the
+	// directory cannot make the loader read files outside it.
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		return nil, []error{fmt.Errorf("load playbooks from %s: %w", dir, err)}
+	}
+	defer func() { _ = root.Close() }()
+	err = fs.WalkDir(root.FS(), ".", func(rel string, d fs.DirEntry, err error) error {
+		path := filepath.Join(dir, rel)
 		if err != nil {
 			return err
 		}
@@ -193,7 +201,7 @@ func LoadDir(dir string) ([]*Playbook, []error) {
 		if d.IsDir() || (ext != ".yml" && ext != ".yaml") {
 			return nil
 		}
-		data, err := os.ReadFile(path)
+		data, err := root.ReadFile(rel)
 		if err != nil {
 			errs = append(errs, err)
 			return nil
